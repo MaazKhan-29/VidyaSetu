@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="VidyaSetu — AI-powered educational tools combining lecture summarization and real-time vision assistance for inclusive learning." />
+  <meta name="theme-color" content="#0a0a1a" />
+  <title>VidyaSetu — AI for Inclusive Education</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <!-- Animated Background -->
+  <div class="bg-mesh" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="orb orb-4"></div>
+  </div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- Floating Particles -->
+  <div class="particles" id="particles" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-brand">
+      <div class="brand-icon">
+        <svg viewBox="0 0 40 40" width="32" height="32">
+          <defs>
+            <linearGradient id="brandGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color:#a78bfa" />
+              <stop offset="50%" style="stop-color:#6d28d9" />
+              <stop offset="100%" style="stop-color:#4f46e5" />
+            </linearGradient>
+          </defs>
+          <path d="M20 4 L36 12 L36 28 L20 36 L4 28 L4 12 Z" fill="none" stroke="url(#brandGrad)" stroke-width="2.5"
+            stroke-linejoin="round" />
+          <path d="M20 10 L30 16 L30 24 L20 30 L10 24 L10 16 Z" fill="url(#brandGrad)" opacity="0.3" />
+          <circle cx="20" cy="20" r="4" fill="url(#brandGrad)" />
+        </svg>
+      </div>
+      <span class="brand-name">VidyaSetu</span>
+    </div>
+    <div class="nav-links">
+      <a href="#projects" class="nav-link">Features</a>
+      <a href="#about" class="nav-link">About</a>
+      <a href="https://github.com" class="nav-link nav-link-github" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+          <path
+            d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+        </svg>
+      </a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero" id="hero">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        AI-Powered Education Platform
+      </div>
+      <h1 class="hero-title">
+        <span class="title-line">The Bridge to</span>
+        <span class="title-line title-gradient">Inclusive Learning</span>
+      </h1>
+      <p class="hero-description">
+        Two powerful AI tools working together to make education accessible for everyone —
+        from smart lecture notes to real-time vision assistance.
+      </p>
+      <div class="hero-actions">
+        <a href="#projects" class="btn btn-primary">
+          <span>Explore Features</span>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M7 17l9.2-9.2M17 17V7H7" />
+          </svg>
+        </a>
+        <a href="#about" class="btn btn-ghost">
+          Learn More
+        </a>
+      </div>
+      <!-- Stats -->
+      <div class="hero-stats">
+        <div class="stat">
+          <span class="stat-value">3</span>
+          <span class="stat-label">AI Projects</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-value">5</span>
+          <span class="stat-label">Services</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-value">∞</span>
+          <span class="stat-label">Possibilities</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section class="projects" id="projects">
+    <div class="section-header">
+      <span class="section-tag">Our Projects</span>
+      <h2 class="section-title">Empowering Education with AI</h2>
+      <p class="section-desc">Each tool is designed to break down barriers in education, making learning more accessible
+        and efficient.</p>
+    </div>
+
+    <div class="projects-grid">
+      <!-- Class Catcher Card -->
+      <a href="http://localhost:3002" class="project-card" id="card-class-catcher" target="_blank" rel="noopener">
+        <div class="card-glow card-glow-blue"></div>
+        <div class="card-content">
+          <div class="card-icon-wrapper card-icon-blue">
+            <svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2.5"
+              stroke-linecap="round" stroke-linejoin="round">
+              <rect x="6" y="8" width="36" height="32" rx="4" opacity="0.3" fill="currentColor" />
+              <rect x="6" y="8" width="36" height="32" rx="4" />
+              <circle cx="24" cy="22" r="6" />
+              <path d="M16 34 h16" />
+              <path d="M20 30 h8" />
+              <line x1="14" y1="14" x2="20" y2="14" opacity="0.5" />
+            </svg>
+          </div>
+          <div class="card-badge">React + FastAPI + Whisper</div>
+          <h3 class="card-title">Class Catcher</h3>
+          <p class="card-description">
+            Record your lectures and let AI transform them into beautifully structured, searchable notes — powered by
+            Whisper transcription and intelligent summarization.
+          </p>
+          <ul class="card-features">
+            <li>
+              <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor">
+                <path fill-rule="evenodd"
+                  d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                  clip-rule="evenodd" />
+              </svg>
+              Audio recording & transcription
+            </li>
+            <li>
+              <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor">
+                <path fill-rule="evenodd"
+                  d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                  clip-rule="evenodd" />
+              </svg>
+              AI-generated structured notes
+            </li>
+            <li>
+              <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor">
+                <path fill-rule="evenodd"
+                  d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                  clip-rule="evenodd" />
+              </svg>
+              PDF export & note history
+            </li>
+            <li>
+              <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor">
+                <path fill-rule="evenodd"
+                  d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                  clip-rule="evenodd" />
+              </svg>
+              MongoDB-backed storage
+            </li>
+          </ul>
+          <div class="card-cta">
+            <span>Launch App</span>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
+          </div>
+        </div>
+        <div class="card-shine"></div>
+      </a>
+
+
+
+      <!-- Blind Spot Card -->
+      <a href="http://localhost:3001" class="project-card" id="card-blind-spot" target="_blank" rel="noopener">
+        <div class="card-glow card-glow-purple"></div>
+        <div class="card-content">
+          <div class="card-icon-wrapper card-icon-purple">
+            <svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2.5"
+              stroke-linecap="round" stroke-linejoin="round">
+              <ellipse cx="24" cy="24" rx="20" ry="13" opacity="0.3" fill="currentColor" />
+              <ellipse cx="24" cy="24" rx="20" ry="13" />
+              <circle cx="24" cy="24" r="7" />
+              <circle cx="24" cy="24" r="3" fill="currentColor" />
+              <circle cx="21" cy="21" r="1.5" fill="rgba(255,255,255,0.8)" />
+            </svg>
+          </div>
+          <div class="card-badge">Vanilla JS + LLaVA + Ollama</div>
+          <h3 class="card-title">Blind Spot</h3>
+          <p class="card-description">
+            Real-time AI vision assistant for visually impaired students — uses your camera to describe classroom scenes
+            aloud, powered by local LLaVA model via Ollama.
+          </p>
+          <ul class="card-features">
+            <li>
+              <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor">
+                <path fill-rule="evenodd"
+                  d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                  clip-rule="evenodd" />
+              </svg>
+              Live camera scene analysis
+            </li>
+            <li>
+              <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor">
+                <path fill-rule="evenodd"
+                  d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                  clip-rule="evenodd" />
+              </svg>
+              Auto text-to-speech output
+            </li>
+            <li>
+              <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor">
+                <path fill-rule="evenodd"
+                  d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                  clip-rule="evenodd" />
+              </svg>
+              English & Hindi language support
+            </li>
+            <li>
+              <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor">
+                <path fill-rule="evenodd"
+                  d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                  clip-rule="evenodd" />
+              </svg>
+              100% local AI — no API costs
+            </li>
+          </ul>
+          <div class="card-cta">
+            <span>Launch App</span>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
+          </div>
+        </div>
+        <div class="card-shine"></div>
+      </a>
+
+      <!-- MultiGuru Card -->
+      <a href="http://localhost:3000" class="project-card" id="card-multiguru" target="_blank" rel="noopener">
+        <div class="card-glow"
+          style="background: radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.15), transparent 70%);"></div>
+        <div class="card-content">
+          <div class="card-icon-wrapper"
+            style="color: #10b981; background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.2);">
+            <svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2.5"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M24 8v16" opacity="0.5" />
+              <path d="M14 18c0 5 4 10 10 10s10-5 10-10" />
+              <path d="M24 28v8" />
+              <path d="M16 36h16" />
+              <path d="M34 16h4v12h-4" opacity="0.5" />
+              <path d="M10 16H6v12h4" opacity="0.5" />
+            </svg>
+          </div>
+          <div class="card-badge">React + FastAPI + Whisper + Ollama</div>
+          <h3 class="card-title">MultiGuru</h3>
+          <p class="card-description">
+            Real-time, offline, multilingual classroom translation system. Captures live audio and delivers
+            context-aware translated text and speech using local AI.
+          </p>
+          <ul class="card-features">
+            <li>
+              <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor">
+                <path fill-rule="evenodd"
+                  d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                  clip-rule="evenodd" />
+              </svg>
+              Real-time WebSocket streaming
+            </li>
+            <li>
+              <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor">
+                <path fill-rule="evenodd"
+                  d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                  clip-rule="evenodd" />
+              </svg>
+              Auto-language detection STT
+            </li>
+            <li>
+              <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor">
+                <path fill-rule="evenodd"
+                  d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                  clip-rule="evenodd" />
+              </svg>
+              High-accuracy LLM translation
+            </li>
+            <li>
+              <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor">
+                <path fill-rule="evenodd"
+                  d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                  clip-rule="evenodd" />
+              </svg>
+              Low-latency TTS output
+            </li>
+          </ul>
+          <div class="card-cta">
+            <span>Launch App</span>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
+          </div>
+        </div>
+        <div class="card-shine"></div>
+      </a>
+    </div>
+  </section>
+
+  <!-- Architecture Section -->
+  <section class="architecture" id="about">
+    <div class="section-header">
+      <span class="section-tag">System Architecture</span>
+      <h2 class="section-title">How It All Connects</h2>
+    </div>
+    <div class="arch-grid">
+      <div class="arch-card">
+        <div class="arch-number">01</div>
+        <h3>Class Catcher Stack</h3>
+        <div class="arch-stack">
+          <div class="stack-item stack-react">
+            <span class="stack-dot"></span>
+            React + Vite Frontend
+            <span class="stack-port">:5173</span>
+          </div>
+          <div class="stack-arrow">↓</div>
+          <div class="stack-item stack-node">
+            <span class="stack-dot"></span>
+            Node.js + Express API
+            <span class="stack-port">:5000</span>
+          </div>
+          <div class="stack-arrow">↓</div>
+          <div class="stack-item stack-python">
+            <span class="stack-dot"></span>
+            FastAPI + Whisper AI
+            <span class="stack-port">:8000</span>
+          </div>
+          <div class="stack-arrow">↓</div>
+          <div class="stack-item stack-db">
+            <span class="stack-dot"></span>
+            MongoDB Database
+          </div>
+        </div>
+      </div>
+      <div class="arch-card">
+        <div class="arch-number">02</div>
+        <h3>Blind Spot Stack</h3>
+        <div class="arch-stack">
+          <div class="stack-item stack-html">
+            <span class="stack-dot"></span>
+            HTML/CSS/JS Frontend
+            <span class="stack-port">:3000</span>
+          </div>
+          <div class="stack-arrow">↓</div>
+          <div class="stack-item stack-node">
+            <span class="stack-dot"></span>
+            Node.js + Express API
+            <span class="stack-port">:5001</span>
+          </div>
+          <div class="stack-arrow">↓</div>
+          <div class="stack-item stack-ollama">
+            <span class="stack-dot"></span>
+            Ollama + LLaVA Model
+            <span class="stack-port">:11434</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="arch-card">
+        <div class="arch-number">03</div>
+        <h3>MultiGuru Stack</h3>
+        <div class="arch-stack">
+          <div class="stack-item stack-react">
+            <span class="stack-dot"></span>
+            React / Vite Frontend
+            <span class="stack-port">:5174</span>
+          </div>
+          <div class="stack-arrow">↓</div>
+          <div class="stack-item stack-python">
+            <span class="stack-dot"></span>
+            FastAPI + WebSockets
+            <span class="stack-port">:8000</span>
+          </div>
+          <div class="stack-arrow">↓</div>
+          <div class="stack-item stack-python">
+            <span class="stack-dot"></span>
+            Whisper.cpp (STT) + TTS
+          </div>
+          <div class="stack-arrow">↓</div>
+          <div class="stack-item stack-ollama">
+            <span class="stack-dot"></span>
+            Ollama + Qwen2.5
+            <span class="stack-port">:11434</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <svg viewBox="0 0 40 40" width="24" height="24">
+          <path d="M20 4 L36 12 L36 28 L20 36 L4 28 L4 12 Z" fill="none" stroke="#a78bfa" stroke-width="2"
+            stroke-linejoin="round" />
+          <circle cx="20" cy="20" r="4" fill="#a78bfa" />
+        </svg>
+        <span>VidyaSetu</span>
+      </div>
+      <p class="footer-tagline">AI for Inclusive Education — Built with ❤️</p>
+      <div class="footer-divider"></div>
+      <p class="footer-copy">&copy; 2026 VidyaSetu. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    // ===== Floating Particles =====
+    (function () {
+      const container = document.getElementById('particles');
+      const COUNT = 35;
+      for (let i = 0; i < COUNT; i++) {
+        const p = document.createElement('div');
+        p.className = 'particle';
+        const size = Math.random() * 4 + 1;
+        p.style.cssText = `
+          width: ${size}px; height: ${size}px;
+          left: ${Math.random() * 100}%;
+          top: ${Math.random() * 100}%;
+          --float-duration: ${Math.random() * 20 + 15}s;
+          --float-delay: ${Math.random() * -20}s;
+          --drift-x: ${(Math.random() - 0.5) * 200}px;
+          --drift-y: ${(Math.random() - 0.5) * 200}px;
+          opacity: ${Math.random() * 0.5 + 0.1};
+        `;
+        container.appendChild(p);
+      }
+    })();
+
+    // ===== Scroll-based Navbar =====
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 40);
+    });
+
+    // ===== Smooth scroll for anchor links =====
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+      link.addEventListener('click', e => {
+        e.preventDefault();
+        const target = document.querySelector(link.getAttribute('href'));
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
+    // ===== Intersection Observer for fade-in =====
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.project-card, .arch-card, .section-header').forEach(el => {
+      el.classList.add('fade-in');
+      observer.observe(el);
+    });
+
+    // ===== Card Tilt Effect =====
+    document.querySelectorAll('.project-card').forEach(card => {
+      card.addEventListener('mousemove', e => {
+        const rect = card.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width;
+        const y = (e.clientY - rect.top) / rect.height;
+        const tiltX = (y - 0.5) * 8;
+        const tiltY = (x - 0.5) * -8;
+        card.style.transform = `perspective(800px) rotateX(${tiltX}deg) rotateY(${tiltY}deg) scale(1.02)`;
+
+        // Move shine
+        const shine = card.querySelector('.card-shine');
+        if (shine) {
+          shine.style.background = `radial-gradient(circle at ${x * 100}% ${y * 100}%, rgba(255,255,255,0.08) 0%, transparent 60%)`;
+        }
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = '';
+        const shine = card.querySelector('.card-shine');
+        if (shine) shine.style.background = '';
+      });
+    });
+  </script>
+</body>
+
+</html>

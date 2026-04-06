@@ -1,0 +1,8 @@
+{
+  "name": "blindspot-frontend",
+  "version": "1.0.0",
+  "description": "Blind Spot Vision AI Frontend",
+  "scripts": {
+    "dev": "npx -y serve -s . -l 3001"
+  }
+}

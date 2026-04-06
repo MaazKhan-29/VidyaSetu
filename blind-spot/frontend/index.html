@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Blind Spot — AI-powered real-time scene description for visually impaired students using local LLaVA model." />
+  <title>VidyaSetu — Blind Spot</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ======= STARTUP OVERLAY ======= -->
+  <div id="startupOverlay" class="startup-overlay">
+    <div class="startup-content">
+      <div class="startup-icon">
+        <svg viewBox="0 0 100 100" width="90" height="90">
+          <defs>
+            <linearGradient id="eyeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color:#a78bfa"/>
+              <stop offset="100%" style="stop-color:#6d28d9"/>
+            </linearGradient>
+          </defs>
+          <ellipse cx="50" cy="50" rx="44" ry="28" fill="none" stroke="url(#eyeGrad)" stroke-width="4"/>
+          <circle cx="50" cy="50" r="14" fill="url(#eyeGrad)"/>
+          <circle cx="50" cy="50" r="6" fill="#1e1b4b"/>
+          <circle cx="44" cy="44" r="3" fill="rgba(255,255,255,0.6)"/>
+        </svg>
+      </div>
+      <h1 class="startup-title">Blind Spot</h1>
+      <p class="startup-subtitle">AI Vision Assistant for Visually Impaired Students</p>
+      <button id="btnStart" class="btn-start" onclick="app.initialize()">
+        <span class="btn-start-icon">⚡</span>
+        Start Blind Spot
+      </button>
+      <p class="startup-note">Requires camera permission &amp; Ollama running locally</p>
+    </div>
+    <div class="startup-particles" aria-hidden="true"></div>
+  </div>
+
+  <!-- ======= MAIN APP ======= -->
+  <div id="mainApp" class="main-app hidden">
+    <!-- HEADER -->
+    <header class="app-header">
+      <div class="header-left">
+        <div class="logo-mini">
+          <svg viewBox="0 0 40 40" width="28" height="28">
+            <ellipse cx="20" cy="20" rx="17" ry="11" fill="none" stroke="#a78bfa" stroke-width="2.5"/>
+            <circle cx="20" cy="20" r="5.5" fill="#a78bfa"/>
+            <circle cx="20" cy="20" r="2.5" fill="#1e1b4b"/>
+          </svg>
+        </div>
+        <span class="header-title">Blind Spot</span>
+      </div>
+      <div class="header-right">
+        <div id="statusBadge" class="status-badge status-off">
+          <span class="status-dot"></span>
+          <span id="statusText">Camera Off</span>
+        </div>
+        <button id="btnDarkMode" class="icon-btn" onclick="app.toggleDarkMode()" title="Toggle dark mode">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- SYSTEM STATUS BAR -->
+    <div id="systemStatus" class="system-status hidden">
+      <div class="system-status-icon">⚠️</div>
+      <span id="systemStatusText"></span>
+      <button class="system-status-close" onclick="app.hideSystemStatus()">✕</button>
+    </div>
+
+    <!-- CONTENT GRID -->
+    <main class="content-grid">
+      <!-- LEFT: Camera -->
+      <section class="card camera-card">
+        <div class="card-header">
+          <h2>📹 Camera Feed</h2>
+          <div id="cameraIndicator" class="indicator off">
+            <span class="indicator-dot"></span>
+            <span id="cameraIndicatorText">OFF</span>
+          </div>
+        </div>
+        <div class="camera-viewport">
+          <video id="videoPreview" autoplay playsinline muted></video>
+          <canvas id="captureCanvas" class="hidden-canvas"></canvas>
+          <div id="cameraPlaceholder" class="camera-placeholder">
+            <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.3">
+              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+              <circle cx="12" cy="13" r="4"/>
+            </svg>
+            <p>Camera will appear here</p>
+          </div>
+          <!-- Processing overlay -->
+          <div id="processingOverlay" class="processing-overlay hidden">
+            <div class="processing-spinner"></div>
+            <span>Analyzing…</span>
+          </div>
+        </div>
+        <!-- Controls -->
+        <div class="camera-controls">
+          <button id="btnToggleCamera" class="btn btn-primary" onclick="app.toggleCamera()">
+            <span id="btnCameraIcon">▶</span>
+            <span id="btnCameraText">Start Camera</span>
+          </button>
+          <button id="btnToggleCapture" class="btn btn-accent" onclick="app.toggleCapture()" disabled>
+            <span id="btnCaptureIcon">⏺</span>
+            <span id="btnCaptureText">Start Analysis</span>
+          </button>
+        </div>
+        <!-- Frame Rate Slider -->
+        <div class="framerate-control">
+          <label for="frameRateSlider">
+            Capture Interval: <strong id="frameRateValue">3</strong>s
+          </label>
+          <input
+            type="range"
+            id="frameRateSlider"
+            min="1"
+            max="10"
+            step="0.5"
+            value="3"
+            oninput="app.updateFrameRate(this.value)"
+          />
+          <div class="framerate-labels">
+            <span>1s (Fast)</span>
+            <span>10s (Slow)</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT: Output -->
+      <section class="card output-card">
+        <div class="card-header">
+          <h2>🔊 AI Description</h2>
+          <div id="aiIndicator" class="indicator off">
+            <span class="indicator-dot"></span>
+            <span id="aiIndicatorText">Idle</span>
+          </div>
+        </div>
+
+        <!-- Current Description -->
+        <div class="description-box">
+          <div id="currentDescription" class="current-description">
+            <p class="placeholder-text">AI descriptions will appear here once analysis starts...</p>
+          </div>
+          <div class="description-meta">
+            <span id="descTimestamp" class="meta-chip"></span>
+            <span id="descProcessTime" class="meta-chip"></span>
+          </div>
+        </div>
+
+        <!-- Voice Controls -->
+        <div class="voice-controls">
+          <button id="btnRepeat" class="btn btn-outline" onclick="app.repeatLast()" disabled>
+            🔁 Repeat Last
+          </button>
+          <div class="voice-speed">
+            <label for="voiceSpeed">Speed:</label>
+            <select id="voiceSpeed" onchange="app.setVoiceSpeed(this.value)">
+              <option value="0.7">Slow</option>
+              <option value="1" selected>Normal</option>
+              <option value="1.3">Fast</option>
+              <option value="1.6">Faster</option>
+            </select>
+          </div>
+          <div class="language-toggle">
+            <label for="voiceLang">Lang:</label>
+            <select id="voiceLang" onchange="app.setLanguage(this.value)">
+              <option value="en-US" selected>English</option>
+              <option value="hi-IN">हिन्दी</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- History -->
+        <div class="history-section">
+          <h3>📝 Recent Descriptions</h3>
+          <div id="historyList" class="history-list">
+            <p class="placeholder-text">No descriptions yet</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="app-footer">
+      <span>Blind Spot — VidyaSetu Project</span>
+      <span class="footer-dot">·</span>
+      <span>LLaVA via Ollama (Local AI)</span>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
